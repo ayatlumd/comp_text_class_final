@@ -39,6 +39,9 @@ library(reshape2)
 library(pals)
 library(SnowballC)
 library(flextable)
+library(magrittr)
+library(sentimentr)
+library(lexicon)
 ```
 
 
@@ -1154,4 +1157,145 @@ kwic_west %>%
   theme_minimal(base_size = 13) +
   theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
 ```
+
+Sentiment Analysis: 
+
+Which media is more negative? 
+
+```{r}
+articles_df_china <- read_csv("articles_df_china.csv")
+
+articles_china <- articles_df_china |> 
+  filter(!is.na(sentence)) |> 
+  group_by(filename) |> 
+  summarize(published_date = first(published_date),
+            text = paste(sentence, collapse = " ")) |> 
+  mutate(year = year(ymd(published_date))) |> 
+  mutate(id = row_number()) |> 
+  select(id, year, text)
+
+nrow(articles_china)
+head(articles_china)
+```
+Sentiment for all Chinese articles 
+```{r}
+sentiment_china <- articles_china |> 
+  select(id, text) |> 
+  get_sentences() |> 
+  sentiment_by(by = c("id"))
+
+articles_china <- articles_china |> 
+  left_join(as_tibble(sentiment_china) |> select(id, ave_sentiment), by = "id")
+
+articles_china |> 
+  summarize(min = min(ave_sentiment),
+            max = max(ave_sentiment),
+            median = median(ave_sentiment),
+            sd = sd(ave_sentiment))
+```
+```{r}
+print(paste0("The most positive article was scored at ", max(articles_china$ave_sentiment),
+             " while the most negative was scored at ", min(articles_china$ave_sentiment),
+             ". For context, the median value was ", median(articles_china$ave_sentiment), "."))
+
+# most negative article's text
+articles_china$text[which.min(articles_china$ave_sentiment)]
+```
+```{r}
+# score every line in the original data (one row = one sentence/line)
+lines_china <- articles_df_china |> filter(!is.na(sentence))
+lines_china$score <- sentiment_by(get_sentences(lines_china$sentence))$ave_sentiment
+
+# 10 most negative and 10 most positive sentences
+lines_china |> arrange(score) |> select(filename, sentence, score) |> head(10)
+lines_china |> arrange(desc(score)) |> select(filename, sentence, score) |> head(10)
+```
+```{r}
+#| include: false
+
+prep <- function(file, source) {
+  read_csv(file, show_col_types = FALSE) |>
+    filter(!is.na(sentence)) |>
+    group_by(filename) |>
+    summarize(published_date = first(published_date),
+              text = paste(sentence, collapse = " ")) |>
+    mutate(year = year(ymd(published_date)), source = source)
+}
+
+articles_all <- bind_rows(prep("articles_df_china.csv", "China"),
+                          prep("articles_df_west.csv",  "West")) |>
+  mutate(id = row_number())
+
+# sentiment per article
+sent <- articles_all |> select(id, text) |> get_sentences() |> sentiment_by(by = "id")
+articles_all <- articles_all |>
+  left_join(as_tibble(sent) |> select(id, ave_sentiment, word_count), by = "id")
+
+# emotion per 1,000 words
+exclude_tokens <- c("government", "association", "law", "birth")   # subject words, not emotion
+tokens_all <- articles_all |> select(source, text) |> unnest_tokens(token, text)
+total_words <- tokens_all |> count(source, name = "total_words")
+
+emotions <- tokens_all |>
+  filter(!token %in% exclude_tokens) |>
+  inner_join(hash_nrc_emotions, by = "token") |>
+  filter(!emotion %in% c("positive", "negative")) |>
+  count(source, emotion) |>
+  left_join(total_words, by = "source") |>
+  mutate(per_1000 = n / total_words * 1000)
+
+cols <- c("China" = "steelblue", "West" = "firebrick")
+```
+
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+#| out-width: "100%"
+ggplot(articles_all, aes(x = source, y = ave_sentiment, fill = source)) +
+  geom_violin(alpha = 0.4, colour = NA) +
+  geom_boxplot(width = 0.15, outlier.shape = NA, fill = "white") +
+  geom_jitter(width = 0.05, alpha = 0.4, size = 1) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  scale_fill_manual(values = cols, guide = "none") +
+  labs(title = "Positive and Negative coverage by China and the West",
+       subtitle = "Each dot is one article; above zero = positive tone",
+       x = NULL, y = "Average sentiment") +
+  theme_minimal(base_size = 13)
+```
+```{r}
+#| fig-width: 8
+#| fig-height: 4
+#| out-width: "100%"
+articles_all |>
+  group_by(source, year) |>
+  summarize(avg = mean(ave_sentiment), n = n(), .groups = "drop") |>
+  ggplot(aes(x = year, y = avg, colour = source)) +
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_line(linewidth = 1) +
+  geom_point(aes(size = n)) +
+  scale_colour_manual(values = cols, name = NULL) +
+  scale_size_continuous(name = "Articles", range = c(2, 6)) +
+  scale_x_continuous(breaks = scales::breaks_pretty()) +
+  labs(title = "Average sentiment per year",
+       subtitle = "Larger dots = more articles that year",
+       x = NULL, y = "Average sentiment") +
+  theme_minimal(base_size = 13)
+```
+Emotion Analysis
+
+```{r}
+#| fig-width: 8
+#| fig-height: 5
+#| out-width: "100%"
+ggplot(emotions, aes(x = per_1000, y = reorder(emotion, per_1000), fill = source)) +
+  geom_col(position = position_dodge(width = 0.8), width = 0.75) +
+  scale_fill_manual(values = cols, name = NULL) +
+  labs(title = "Emotion words in the coverage",
+       subtitle = "NRC lexicon, per 1,000 words",
+       x = NULL, y = NULL) +
+  theme_minimal(base_size = 13) +
+  theme(panel.grid.major.y = element_blank(), legend.position = "top")
+```
+
+
 
