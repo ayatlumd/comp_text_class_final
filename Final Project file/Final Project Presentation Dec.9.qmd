@@ -5,11 +5,70 @@ format: html
 editor: visual
 ---
 
-Introduction to research topic
+<div style="text-align: center;">
 
-RQs:
+**Xinjiang Women in Chinese and Western News Coverage amid widespread abuses**
+</div>
 
-Data extraction procedures:
+**Introduction to research**
+
+This research explores coverage of women from China's western region of Xinjiang, which has been on the radar of international media since 2017. China is accused of mass human rights abuses there; some scholars call it an ongoing “cultural” genocide of Uyghurs, Kazakhs and other Turkic minorities (Harb & Wackenhut, 2026; Roberts, 2020; Ryan, 2021; Smith Finley, 2021; Turdush & Fiskesjö, 2021). Women are the focus of this research because they were active in raising awareness about the abuses happening there, from giving the first testimonies from the so-called "re-education" camps to advocating at the international level (Palmer, Mahmut & Udun 2021; 2024), yet the coverage of this group was rather limited and specific. The goal of this project is to explore the context of this coverage. 
+
+**Research questions:**
+
+RQ1: What common topics involve Xinjiang women in the Chinese and Western news coverage? 
+RQ2: What types of Western narratives and Chinese “counternarratives” exist in the media when it comes to Xinjiang women? 
+
+**Data:**
+
+The articles were downloaded from Jan.1, 2017 to Oct.28, 2026 from NexisUni using the following selection criteria:
+
+**Type:** newspapers, newswires and press releases, magazines, webnews.
+
+**Chinese media outlets (139 articles --> after cleaning 102):**
+
+Global Times (China)
+China Daily
+Xinhua General News Service
+China Daily (Hong Kong Edition)
+Hong Kong Free Press
+China Daily - Africa Weekly
+Shanghai Daily (Benchmark)
+China Daily European Edition
+China Daily US Edition
+South China Morning Post
+Beijing Review
+China Government News
+Macau Daily Times
+
+**Western media outlets (463 articles --> after cleaning 354):**
+
+Agence France Press - English
+The Guardian (London)
+The Independent (United Kingdom)
+The New York Times (Taxation Law Stories)
+Associated Press
+The Canadian Press
+Associated Press International
+Financial Times (London)
+CNN Wire
+
+**Computational analysis conducted in R for both media:**
+
+**Topic Modeling**
+**Sentiment Analysis**
+**Bigrams**
+**KWIC**
+
+
+
+**Location:**
+
+```{=html}
+<iframe title="The Xinjiang Uyghur Autonomous Region in China" aria-label="Locator map" id="datawrapper-chart-IpgRJ" src="https://datawrapper.dwcdn.net/IpgRJ/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="518" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
+```
+
+
 
 ```{r}
 #| message: false
@@ -45,185 +104,22 @@ library(lexicon)
 ```
 
 
+**So what both media talk about?**
 
-```{r}
-#| message: false
-#| warning: false
-#| paged-print: false
-
-#cleaning the data first - China
-
-gs4_deauth()
-text <- read_sheet(
-  "https://docs.google.com/spreadsheets/d/1a6EWrae3d7JurCHo58JCV00PlYvzoQ2yuw6kOq7TtVo/edit?usp=sharing",
-  col_types = "c" # Adjust letters to match your exact column order (n = numeric, c = character)
-) |>
-  clean_names() |>
-  as.data.frame()
-
-```
-
-
-```{r}
-#| message: false
-#| warning: false
-#| paged-print: false
-#set your beginning and end points here
-begin <- "Body"
-end <- "End of Document"
-
-text_clean <- text |> 
-  mutate(sentence = str_squish(sentence)) |> 
-  group_by(filename) |>
-  mutate(
-    line       = row_number(),
-    # body starts after the "Body" line (defaults to 0 if "Body" isn't found)
-    body_start = coalesce(which(sentence == begin)[1], 0L),
-    # body ends at "End of Document" (or end of group if not found)
-    body_end   = coalesce(which(str_detect(sentence, regex(end, ignore_case = TRUE)))[1], n() + 1L)
-  ) |>
-  filter(line > body_start, line < body_end) |>
-  ungroup() |>
-  filter(!is.na(sentence), sentence != "") |>
-  # cuts any leftover boilerplate lines inside the body
-  filter(!str_detect(sentence, regex(paste(
-    "^Link to (image|the original story)",
-    "^Access PDF version",
-    "^Click here for updates",
-    "^ABSTRACT$",
-    "^Dive Brief:?$",
-    "^\\[Sign up for",
-    "^For the latest news, weather",
-    "^Correction",
-    "^Update \\d",
-    "^_+$",
-    "^Photo:",
-    "^TM & ©",
-    "Copyright|All rights reserved",
-    sep = "|"), ignore_case = TRUE))) |>
-  # drop short byline lines like "By Deidre McPhillips, CNN"
-  filter(!(str_detect(sentence, "^By [A-Z]") & str_length(sentence) < 60)) |>
-  # strip the Newstex prefix and any URLs sequentially on 'sentence'
-  mutate(
-    sentence = str_remove(sentence, "^.*Delivered by Newstex\\)\\s*"),
-    sentence = str_remove_all(sentence, "https?://\\S+|www\\.\\S+")
-  ) |>
-  select(-line, -body_start, -body_end)
-
-```
-
-
-
-#validate
-```{r}
-#| message: false
-#| warning: false
-#| paged-print: false
-text |> 
-  distinct(filename) |> 
-  count()
-
-text_clean |> 
-  distinct(filename) |> 
-  count()
-
-```
-```{r}
-#Repeating same with articles_df_west file
-
-#| message: false
-#| warning: false
-#| paged-print: false
-
-#cleaning the data first - China
-
-gs4_deauth()
-text <- read_sheet(
-  "https://docs.google.com/spreadsheets/d/1NzXZsccQXGJHn5OAH5zbhVJ3TyncSkXs4GBpv2b4CKc/edit?usp=sharing",
-  col_types = "c" # Adjust letters to match your exact column order (n = numeric, c = character)
-) |>
-  clean_names() |>
-  as.data.frame()
-
-```
-
-
-
-```{r}
-#| message: false
-#| warning: false
-#| paged-print: false
-#set your beginning and end points here
-begin <- "Body"
-end <- "End of Document"
-
-text_clean <- text |> 
-  mutate(sentence = str_squish(sentence)) |> 
-  group_by(filename) |>
-  mutate(
-    line       = row_number(),
-    # body starts after the "Body" line (defaults to 0 if "Body" isn't found)
-    body_start = coalesce(which(sentence == begin)[1], 0L),
-    # body ends at "End of Document" (or end of group if not found)
-    body_end   = coalesce(which(str_detect(sentence, regex(end, ignore_case = TRUE)))[1], n() + 1L)
-  ) |>
-  filter(line > body_start, line < body_end) |>
-  ungroup() |>
-  filter(!is.na(sentence), sentence != "") |>
-  # cuts any leftover boilerplate lines inside the body
-  filter(!str_detect(sentence, regex(paste(
-    "^Link to (image|the original story)",
-    "^Access PDF version",
-    "^Click here for updates",
-    "^ABSTRACT$",
-    "^Dive Brief:?$",
-    "^\\[Sign up for",
-    "^For the latest news, weather",
-    "^Correction",
-    "^Update \\d",
-    "^_+$",
-    "^Photo:",
-    "^TM & ©",
-    "Copyright|All rights reserved",
-    sep = "|"), ignore_case = TRUE))) |>
-  # drop short byline lines like "By Deidre McPhillips, CNN"
-  filter(!(str_detect(sentence, "^By [A-Z]") & str_length(sentence) < 60)) |>
-  # strip the Newstex prefix and any URLs sequentially on 'sentence'
-  mutate(
-    sentence = str_remove(sentence, "^.*Delivered by Newstex\\)\\s*"),
-    sentence = str_remove_all(sentence, "https?://\\S+|www\\.\\S+")
-  ) |>
-  select(-line, -body_start, -body_end)
-
-```
-
-
-#validate
-```{r}
-#| message: false
-#| warning: false
-#| paged-print: false
-text |> 
-  distinct(filename) |> 
-  count()
-
-text_clean |> 
-  distinct(filename) |> 
-  count()
-
-```
-
-So what both media talk about?
-
-Media coverage in China 
-
+**Media coverage in China**
 
 ```{r include=FALSE}
+#| message: false
+#| warning: false
+#| paged-print: false
 #import text files that were compiled into a df  
 China <- read_csv("articles_df_china.csv")
 ```
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 # set options
 options(stringsAsFactors = F)         # no automatic data transformation
 options("scipen" = 100, "digits" = 4) # suppress math annotation
@@ -234,9 +130,11 @@ here::here()
 
 # Topic Modeling Chinese Media Newspapers
 
-### Process into corpus object
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 textdata <- China %>% 
   select(filename, sentence, published_date) %>% 
   as.data.frame() %>% 
@@ -249,9 +147,12 @@ textdata <- China %>%
 
 ```
 
-### Remove stopwords, clean corpus
+
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 # 1. Define standard stopwords
 english_stopwords <- stopwords("en")
 
@@ -272,6 +173,9 @@ processedCorpus <- tm_map(processedCorpus, stripWhitespace)
 ```
 
 ```{r tm3a}
+#| message: false
+#| warning: false
+#| paged-print: false
 #DTM: rows correspond to the documents in the corpus. Columns correspond to the terms in the documents. Cells correspond to the weights of the terms. (Girder)
 # compute document term matrix with terms >= minimumFrequency
 minimumFrequency <- 5
@@ -288,15 +192,21 @@ textdata <- textdata[sel_idx, ]
 #5 term minimum[1] 308597 10339
 
 ```
+
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 textdata <- textdata |>
   mutate(
     year = year(published_date)
   ) 
 ```
 
-
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 textdata %>%
   ungroup() %>%
   distinct(doc_id, .keep_all = TRUE) %>%
@@ -305,6 +215,9 @@ textdata %>%
 ```
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 articles_per_year <- textdata %>%
   distinct(doc_id, .keep_all = TRUE) %>%
   count(year) %>%
@@ -323,6 +236,9 @@ ggplot(articles_per_year, aes(x = factor(year), y = n)) +
 #Articles per year
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 #install.packages("formattable")
 articles_years <- textdata %>% 
   distinct(doc_id, .keep_all=TRUE) %>% 
@@ -347,6 +263,9 @@ sum(articles_years$n)
 ```
 
 ```{r tm12}
+#| message: false
+#| warning: false
+#| paged-print: false
 # number of topics
 # K <- 20
 K <- 4
@@ -360,9 +279,11 @@ beta <- tmResult$terms
 topicNames <- apply(terms(topicModel2, 10), 2, paste, collapse = " ")  # reset topicnames
 ```
 
-### Mean topic proportions per year
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 # Step 1: Check dimensions
 n_theta <- nrow(theta)
 n_textdata <- length(textdata$year)
@@ -418,9 +339,11 @@ vizDataFrame <- melt(topic_proportion_per_year, id.vars = "year")
 #    filter(!year==2026)
 ```
 
-#Examine topic names
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 #enframe(): Converts a named list into a dataframe.
 topics <- enframe(topicNames, name = "number", value = "text") %>% 
   unnest(cols = c(text)) 
@@ -429,9 +352,11 @@ topics
 
 ```
 
-### Review the topics and determine a 1-2 word label after reading the source documents.
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 
 #Topic 1	
 
@@ -439,6 +364,9 @@ theta2 <- as.data.frame(theta)
 ```
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 
 #add categories
 
@@ -453,8 +381,11 @@ vizDataFrame <- vizDataFrame %>%
 
 ```
 
-#Topic 1 - community
+
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 theta2 <- as.data.frame(theta)
 
 community <- theta2 %>% 
@@ -475,9 +406,11 @@ head(community$story_id, 20)
 
 ```
 
-#### for affirmative_framing
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 theta2 <- as.data.frame(theta)
 
 affirmative_framing<- theta2 %>% 
@@ -498,9 +431,12 @@ head(affirmative_framing$story_id, 20)
 
 
 ```
-### for narratives
+
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 theta2 <- as.data.frame(theta)
 
 narratives <- theta2 %>% 
@@ -520,9 +456,11 @@ head(narratives$story_id, 20)
 
 ```
 
-##for rights_reports
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 theta2 <- as.data.frame(theta)
 
 rights_reports <- theta2 %>% 
@@ -543,9 +481,12 @@ head(rights_reports$story_id, 20)
 ```
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 # plot topic proportions per year as bar plot
 ggplot(vizDataFrame, aes(x=year, y=value, fill=category)) + 
-  geom_bar(stat = "identity") + ylab("proportion") + 
+  geom_bar(stat = "identity") + ylab("Proportion") + 
   scale_fill_manual(values = paste0(alphabet(20), "FF"), name = "year") + 
   theme(axis.text.x = element_text(angle = 90, hjust = 1)) +
    scale_fill_manual(values=c("#9933FF",
@@ -561,14 +502,20 @@ ggplot(vizDataFrame, aes(x=year, y=value, fill=category)) +
 
 ```
 
-Topics in the Western media
+**Topics in the Western media**
 
 ```{r include=FALSE}
+#| message: false
+#| warning: false
+#| paged-print: false
 #import text files that were compiled into a df  
 West <- read_csv("articles_df_west.csv")
 ```
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 # set options
 options(stringsAsFactors = F)         # no automatic data transformation
 options("scipen" = 100, "digits" = 4) # suppress math annotation
@@ -576,71 +523,55 @@ options("scipen" = 100, "digits" = 4) # suppress math annotation
 here::here()
 
 ```
-# Topic Modeling Western Media Newspapers
 
-### Process into corpus object
 
 ```{r}
-textdata2 <- West %>% 
-  select(filename, sentence, published_date) %>% 
-  as.data.frame() %>% 
-  rename(doc_id = filename, text= sentence) %>%
-  mutate(
-    parsed_date = ymd(published_date),
-    year = lubridate::year(parsed_date)
-  ) %>%
-  mutate(year=year(published_date))
+#| message: false
+#| warning: false
+#| paged-print: false
+textdata_w_all <- West %>%
+  select(filename, sentence, published_date) %>%
+  as.data.frame() %>%
+  rename(doc_id = filename, text = sentence) %>%
+  mutate(year = lubridate::year(lubridate::ymd(published_date))) %>%
+  filter(!is.na(text),
+         !str_detect(text, regex("block-time|published-time|updated-time|\\b(BST|GMT)\\b",
+                                 ignore_case = TRUE)))
 
-```
+my_stop_w <- c("said", "say", "says", "one", "also", "'", "'s")
 
-### Remove stopwords, clean corpus
-
-```{r}
-# 1. Define standard stopwords
-english_stopwords <- stopwords("en")
-
-# 2. Build corpus
-corpus2 <- Corpus(DataframeSource(textdata2))
-
-# 3. Clean in correct sequence
+corpus2 <- Corpus(DataframeSource(textdata_w_all[, c("doc_id", "text")]))
 processedCorpus2 <- tm_map(corpus2, content_transformer(tolower))
+processedCorpus2 <- tm_map(processedCorpus2, content_transformer(function(x) gsub("[’‘“”]", "", x)))
 processedCorpus2 <- tm_map(processedCorpus2, removePunctuation, preserve_intra_word_dashes = TRUE)
 processedCorpus2 <- tm_map(processedCorpus2, removeNumbers)
-
-# Remove stopwords BEFORE stemming
-processedCorpus2 <- tm_map(processedCorpus2, removeWords, english_stopwords)
-
-# Stem documents after removing stopwords
+processedCorpus2 <- tm_map(processedCorpus2, removeWords, c(stopwords("en"), my_stop_w))
 processedCorpus2 <- tm_map(processedCorpus2, stemDocument, language = "en")
 processedCorpus2 <- tm_map(processedCorpus2, stripWhitespace)
-```
 
-```{r tm3a}
-#DTM: rows correspond to the documents in the corpus. Columns correspond to the terms in the documents. Cells correspond to the weights of the terms. (Girder)
-# compute document term matrix with terms >= minimumFrequency
-minimumFrequency <- 5
-DTM2 <- DocumentTermMatrix(processedCorpus2, control = list(bounds = list(global = c(minimumFrequency, Inf))))
-# have a look at the number of documents and terms in the matrix
-dim(DTM2)
-# due to vocabulary pruning, we have empty rows in our DTM
-# LDA does not like this. So we remove those docs from the
-# DTM and the metadata
+DTM2 <- DocumentTermMatrix(processedCorpus2,
+                           control = list(bounds = list(global = c(5, Inf))))
 sel_idx2 <- slam::row_sums(DTM2) > 0
 DTM2 <- DTM2[sel_idx2, ]
-textdata2 <- textdata2[sel_idx2, ]
-#5 term minimum[1] 1387 3019
-#5 term minimum[1] 308597 10339
+textdata2 <- textdata_w_all[sel_idx2, ]     # always starts from the untouched copy
 
+stopifnot(nrow(DTM2) == nrow(textdata2))
 ```
+
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 textdata2 <- textdata2 |>
   mutate(
     year = year(published_date)
   ) 
 ```
 
-
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 textdata2 %>%
   ungroup() %>%
   distinct(doc_id, .keep_all = TRUE) %>%
@@ -649,6 +580,9 @@ textdata2 %>%
 ```
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 articles_per_year2 <- textdata2 %>%
   distinct(doc_id, .keep_all = TRUE) %>%
   count(year) %>%
@@ -664,9 +598,11 @@ ggplot(articles_per_year2, aes(x = factor(year), y = n)) +
   theme_minimal()
 ```
 
-#Articles per year
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 #install.packages("formattable")
 articles_years2 <- textdata2 %>% 
   distinct(doc_id, .keep_all=TRUE) %>% 
@@ -682,7 +618,7 @@ articles_years2 %>%
   kable_classic(full_width = F, html_font = "Cambria") %>% 
   column_spec(1, bold = T, border_right = T) %>%
   column_spec(2, width = "5em") %>% 
-  column_spec(3, width = "5em", background = "blue") 
+  column_spec(3, width = "5em", background = "yellow") 
 
 
 
@@ -690,7 +626,10 @@ articles_years2 %>%
 sum(articles_years2$n)
 ```
 
-```{r tm12}
+```{r tm12_w}
+#| message: false
+#| warning: false
+#| paged-print: false
 # number of topics
 # K <- 20
 K_w <- 4
@@ -704,9 +643,11 @@ beta_w <- tmResult_w$terms
 topicNames_w <- apply(terms(topicModel_w, 10), 2, paste, collapse = " ")  # reset topicnames
 ```
 
-### Mean topic proportions per year
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 # Step 1: Check dimensions
 n_theta_w <- nrow(theta_w)
 n_textdata2 <- length(textdata2$year)
@@ -747,13 +688,13 @@ if (!all(rownames(theta_aligned2) == textdata_filtered2$doc_id)) {
 topic_data2 <- data.frame(theta_aligned2, year = textdata_filtered2$year)
 
 # Step 3: Aggregate data
-topic_proportion_per_year2 <- aggregate(. ~ year, data = topic_data, FUN = mean)
+topic_proportion_per_year2 <- aggregate(. ~ year, data = topic_data2, FUN = mean)
 
 
 # get mean topic proportions per decade
 # topic_proportion_per_decade <- aggregate(theta, by = list(decade = textdata$decade), mean)
 # set topic names to aggregated columns
-colnames(topic_proportion_per_year2)[2:(K+1)] <- topicNames_w
+colnames(topic_proportion_per_year2)[2:(K_w + 1)] <- topicNames_w
 # reshape data frame
 vizDataFrame2 <- melt(topic_proportion_per_year2, id.vars = "year")
 
@@ -762,9 +703,11 @@ vizDataFrame2 <- melt(topic_proportion_per_year2, id.vars = "year")
 #    filter(!year==2026)
 ```
 
-#Examine topic names
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 #enframe(): Converts a named list into a dataframe.
 topics2 <- enframe(topicNames_w, name = "number", value = "text") %>% 
   unnest(cols = c(text)) 
@@ -773,32 +716,39 @@ topics2
 
 ```
 
-### Review the topics and determine a 1-2 word label after reading the source documents.
-
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 
 #Topic 1	
 
-theta3 <- as.data.frame(theta)
+theta3 <- as.data.frame(theta_w)
 ```
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 
 #add categories
 
 vizDataFrame2 <- vizDataFrame2 %>% 
   mutate( variable = str_squish(as.character(variable)),
     category = case_when(
-    str_detect(variable, "china said xinjiang uyghur chines state govern report right unit") ~ "escape",
-    str_detect(variable, "right human news govern relat group nation law polit bodi") ~ "response",
-    str_detect(variable, "block-tim bst gmt published-tim updated-timeupd olymp game word updat team") ~ "criticism",
-    str_detect(variable, "will said peopl govern say minist australia ’s can australian") ~ "global_politics",
+    str_detect(variable, "china state unit new end presid word australia will document") ~ "escape",
+    str_detect(variable, "right human govern xinjiang china uyghur news group intern chines") ~ "response",
+    str_detect(variable, "olymp year peopl chines uyghur game time two women china") ~ "criticism",
+    str_detect(variable, "will govern peopl australia minist australian work can need make") ~ "global_politics",
     ))
 
 ```
 
-#Topic 1 - escape
+
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 theta3 <- as.data.frame(theta_w)
 
 escape <- theta3 %>% 
@@ -819,12 +769,14 @@ head(escape$story_id, 20)
 
 ```
 
-#### for response
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 theta3 <- as.data.frame(theta_w)
 
-response<- theta3 %>% 
+response <- theta3 %>% 
   #renaming for a general topic
   rename(response = '2') %>% 
   top_n(20, response) %>%
@@ -842,9 +794,12 @@ head(response$story_id, 20)
 
 
 ```
-### for criticism
+
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 theta3 <- as.data.frame(theta_w)
 
 criticism <- theta3 %>% 
@@ -864,9 +819,11 @@ head(criticism$story_id, 20)
 
 ```
 
-##for global_politics
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 theta3 <- as.data.frame(theta_w)
 
 global_politics <- theta3 %>% 
@@ -887,6 +844,9 @@ head(global_politics$story_id, 20)
 ```
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 # plot topic proportions per year as bar plot
 ggplot(vizDataFrame2, aes(x=year, y=value, fill=category)) + 
   geom_bar(stat = "identity") + ylab("proportion") + 
@@ -895,7 +855,7 @@ ggplot(vizDataFrame2, aes(x=year, y=value, fill=category)) +
    scale_fill_manual(values=c("darkred",
                               "lightpink",
                               "turquoise",
-                             "blue"))+
+                             "yellow"))+
                   #           "pink"
    #                           #"gray",
    #                           #"orange")) +
@@ -905,14 +865,21 @@ ggplot(vizDataFrame2, aes(x=year, y=value, fill=category)) +
 
 ```
 
-BIGRAMS - COMMON NARRATIVES IN CHINESE AND WESTERN MEDIA ABOUT XINJIANG WOMEN
+**Bigrams - Common Narratives In Chinese And Western Media About Xinjiang Women**
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 
 China_Women <- rio::import("china_xj_women.XLSX") |>
  clean_names()
 ```
+
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 data(stop_words)
 
 custom_stop <- c("temp_file", "stories_corpus")   #"region","autonomous","china","chinese","updated","2020","editor's note","meters"
@@ -925,6 +892,9 @@ all_stop <- bind_rows(
 ```
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 Hlead_tokenized <- China_Women %>%
   unnest_tokens(word, hlead) %>%
   anti_join(all_stop, by = "word") %>%
@@ -935,6 +905,9 @@ head(Hlead_word_ct, 20)
 ```
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 
 bigrams <- China_Women %>%
   unnest_tokens(bigram, hlead, token = "ngrams", n = 2)
@@ -953,11 +926,13 @@ head(bigrams2, 100)
 
 ```
 
-
 ```{r}
-#| fig-width: 8
+#| message: false
+#| warning: false
 #| fig-height: 6
-#| out-width: "100%"
+#| fig-width: 8
+#| out-width: 100%
+#| paged-print: false
 
 bigrams2 %>%
   unite(bigram, word1, word2, sep = " ") %>%
@@ -973,16 +948,22 @@ bigrams2 %>%
         panel.grid.minor = element_blank())
 ```
 
-Western media bigrams
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 
 West_Women <- rio::import("west_xj_women.XLSX") |>
   clean_names()
 
 names(West_Women)   
 ```
+
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 custom_stop_west <- c("temp_file", "stories_corpus")   #"vietnam","australia","published","time"
 
 all_stop_west <- bind_rows(
@@ -993,6 +974,9 @@ all_stop_west <- bind_rows(
 ```
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 Hlead_tokenized_west <- West_Women %>%
   unnest_tokens(word, hlead) %>%
   anti_join(all_stop_west, by = "word") %>%
@@ -1001,7 +985,11 @@ Hlead_tokenized_west <- West_Women %>%
 Hlead_word_ct_west <- Hlead_tokenized_west %>% count(word, sort = TRUE)
 head(Hlead_word_ct_west, 20)
 ```
+
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 bigrams_west <- West_Women %>%
   unnest_tokens(bigram, hlead, token = "ngrams", n = 2)
 
@@ -1017,10 +1005,14 @@ bigrams2_west <- bigrams_west %>%
 
 head(bigrams2_west, 100)
 ```
+
 ```{r}
-#| fig-width: 8
+#| message: false
+#| warning: false
 #| fig-height: 6
-#| out-width: "100%"
+#| fig-width: 8
+#| out-width: 100%
+#| paged-print: false
 
 bigrams2_west %>%
   unite(bigram, word1, word2, sep = " ") %>%
@@ -1035,7 +1027,11 @@ bigrams2_west %>%
   theme(panel.grid.major.y = element_blank(),
         panel.grid.minor = element_blank())
 ```
+
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 # keywords to search; edit freely. Use * as a wildcard, phrase() for multi-word terms
 kwic_terms <- c("women", "uyghur*", "abortion", "sterilization", "forced labo*", "xinjiang")
 
@@ -1052,21 +1048,28 @@ corp_west  <- make_corpus(West_Women)
 toks_china <- tokens(corp_china, remove_punct = TRUE)   # keep stopwords so context reads naturally
 toks_west  <- tokens(corp_west,  remove_punct = TRUE)
 ```
-KWIC results
 
-Chinese media KWIC
+**KWIC results**
+
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 articles_china <- read_csv("articles_df_china.csv") %>%
   mutate(docname = paste0("text", row_number()))   
 
 corpus_china <- corpus(articles_china, text_field = "sentence")
 tokens_china <- tokens(corpus_china)
 ```
+
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 kwic_china <- kwic(tokens_china,
                    phrase(c("genocide", "atrocity", "sterilization", "abortion", "re-education", "Uyghur women", "Xinjiang women",
-                            "poverty", "employment", "education", "opportunit*", "art", "fashion")),
+                            "poverty", "employment", "education", "opportunit*", "modern*", "fashion")),
                    window = 14, valuetype = "regex") %>%
   as.data.frame()
 
@@ -1075,6 +1078,9 @@ table(kwic_china$pattern)
 ```
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 kwic_china_meta <- kwic_china %>%
   left_join(articles_china %>% select(any_of(c("docname", "filename", "published_date"))),
             by = "docname") %>%
@@ -1089,10 +1095,14 @@ head(kwic_china_meta)
 
 write_csv(kwic_china_meta, "kwic_china.csv")
 ```
+
 ```{r}
-#| fig-width: 7
+#| message: false
+#| warning: false
 #| fig-height: 4
-#| out-width: "100%"
+#| fig-width: 7
+#| out-width: 100%
+#| paged-print: false
 
 kwic_china %>%
   count(pattern, sort = TRUE) %>%
@@ -1104,16 +1114,23 @@ kwic_china %>%
   theme_minimal(base_size = 13) +
   theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
 ```
-Western media KWIC
+
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 articles_west <- read_csv("articles_df_west.csv") %>%
   mutate(docname = paste0("text", row_number()))
 
 corpus_west <- corpus(articles_west, text_field = "sentence")
 tokens_west <- tokens(corpus_west)
 ```
+
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 kwic_west <- kwic(tokens_west,
                   phrase(c("genocide", "Uyghur women", "Xinjiang women", "gang rape", "re-education",
                            "reproductive", "abortion", "sterilization",
@@ -1126,6 +1143,9 @@ table(kwic_west$pattern)
 ```
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 kwic_west_meta <- kwic_west %>%
   left_join(articles_west %>% select(any_of(c("docname", "filename", "published_date"))),
             by = "docname") %>%
@@ -1141,11 +1161,13 @@ head(kwic_west_meta)
 write_csv(kwic_west_meta, "kwic_west.csv")
 ```
 
-
 ```{r}
-#| fig-width: 7
+#| message: false
+#| warning: false
 #| fig-height: 4
-#| out-width: "100%"
+#| fig-width: 7
+#| out-width: 100%
+#| paged-print: false
 
 kwic_west %>%
   count(pattern, sort = TRUE) %>%
@@ -1158,11 +1180,14 @@ kwic_west %>%
   theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
 ```
 
-Sentiment Analysis: 
+**Sentiment Analysis**
 
-Which media is more negative? 
+Which media has more negative coverage?
 
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 articles_df_china <- read_csv("articles_df_china.csv")
 
 articles_china <- articles_df_china |> 
@@ -1177,8 +1202,13 @@ articles_china <- articles_df_china |>
 nrow(articles_china)
 head(articles_china)
 ```
-Sentiment for all Chinese articles 
+
+**Sentiment for all Chinese articles**
+
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 sentiment_china <- articles_china |> 
   select(id, text) |> 
   get_sentences() |> 
@@ -1193,7 +1223,11 @@ articles_china |>
             median = median(ave_sentiment),
             sd = sd(ave_sentiment))
 ```
+
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 print(paste0("The most positive article was scored at ", max(articles_china$ave_sentiment),
              " while the most negative was scored at ", min(articles_china$ave_sentiment),
              ". For context, the median value was ", median(articles_china$ave_sentiment), "."))
@@ -1201,7 +1235,11 @@ print(paste0("The most positive article was scored at ", max(articles_china$ave_
 # most negative article's text
 articles_china$text[which.min(articles_china$ave_sentiment)]
 ```
+
 ```{r}
+#| message: false
+#| warning: false
+#| paged-print: false
 # score every line in the original data (one row = one sentence/line)
 lines_china <- articles_df_china |> filter(!is.na(sentence))
 lines_china$score <- sentiment_by(get_sentences(lines_china$sentence))$ave_sentiment
@@ -1210,8 +1248,12 @@ lines_china$score <- sentiment_by(get_sentences(lines_china$sentence))$ave_senti
 lines_china |> arrange(score) |> select(filename, sentence, score) |> head(10)
 lines_china |> arrange(desc(score)) |> select(filename, sentence, score) |> head(10)
 ```
+
 ```{r}
+#| message: false
+#| warning: false
 #| include: false
+#| paged-print: false
 
 prep <- function(file, source) {
   read_csv(file, show_col_types = FALSE) |>
@@ -1248,9 +1290,12 @@ cols <- c("China" = "steelblue", "West" = "firebrick")
 ```
 
 ```{r}
-#| fig-width: 8
+#| message: false
+#| warning: false
 #| fig-height: 4
-#| out-width: "100%"
+#| fig-width: 8
+#| out-width: 100%
+#| paged-print: false
 ggplot(articles_all, aes(x = source, y = ave_sentiment, fill = source)) +
   geom_violin(alpha = 0.4, colour = NA) +
   geom_boxplot(width = 0.15, outlier.shape = NA, fill = "white") +
@@ -1262,10 +1307,14 @@ ggplot(articles_all, aes(x = source, y = ave_sentiment, fill = source)) +
        x = NULL, y = "Average sentiment") +
   theme_minimal(base_size = 13)
 ```
+
 ```{r}
-#| fig-width: 8
+#| message: false
+#| warning: false
 #| fig-height: 4
-#| out-width: "100%"
+#| fig-width: 8
+#| out-width: 100%
+#| paged-print: false
 articles_all |>
   group_by(source, year) |>
   summarize(avg = mean(ave_sentiment), n = n(), .groups = "drop") |>
@@ -1281,12 +1330,16 @@ articles_all |>
        x = NULL, y = "Average sentiment") +
   theme_minimal(base_size = 13)
 ```
-Emotion Analysis
+
+**Emotion Analysis**
 
 ```{r}
-#| fig-width: 8
+#| message: false
+#| warning: false
 #| fig-height: 5
-#| out-width: "100%"
+#| fig-width: 8
+#| out-width: 100%
+#| paged-print: false
 ggplot(emotions, aes(x = per_1000, y = reorder(emotion, per_1000), fill = source)) +
   geom_col(position = position_dodge(width = 0.8), width = 0.75) +
   scale_fill_manual(values = cols, name = NULL) +
@@ -1297,5 +1350,17 @@ ggplot(emotions, aes(x = per_1000, y = reorder(emotion, per_1000), fill = source
   theme(panel.grid.major.y = element_blank(), legend.position = "top")
 ```
 
+**Summary:**
 
+Overall, 
+
+
+**Limitations:**
+
+The dataset is limited in Chinese media due to limited coverage of this specific group, which was not the case for the Western media.
+
+
+**AI Disclosure:**
+
+Claude AI's model Sonnet.5.5 Medium was used to modify some of the existing codes for better vizualization. 
 
