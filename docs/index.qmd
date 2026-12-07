@@ -1481,26 +1481,26 @@ Claude AI's model Sonnet.5.5 Medium was used to modify some of the existing code
 
 **Appendix:**
 
-RQ1 codebook:	
+**RQ1 codebook:**
 
-RQ1_A: Explicit denial or rebuttal
-RQ1_B: Counterevidence
-RQ1_C: Protection of national interests	
-RQ1_D: Human Rights Violations	
-RQ1_E: Forced labor/Economic	
-RQ1_F: Gendered violence	
-RQ1_G: Cultural	
-RQ1_H: Other
+- RQ1_A: Explicit denial or rebuttal
+- RQ1_B: Counterevidence
+- RQ1_C: Protection of national interests
+- RQ1_D: Human Rights Violations
+- RQ1_E: Forced labor/Economic
+- RQ1_F: Gendered violence
+- RQ1_G: Cultural
+- RQ1_H: Other
 
-RQ2 codebook:
+**RQ2 codebook:**
 
-RQ2_A: Employment or Labor
-RQ2_B: Education or Training
-RQ2_C: Reproductive Health
-RQ2_D: Culture and Identity
-RQ2_E: Securitization
-RQ2_F: Media representation
-RQ2_G: Other
+- RQ2_A: Employment or Labor
+- RQ2_B: Education or Training
+- RQ2_C: Reproductive Health
+- RQ2_D: Culture and Identity
+- RQ2_E: Securitization
+- RQ2_F: Media representation
+- RQ2_G: Other
 
 
 **Bibliography:**
