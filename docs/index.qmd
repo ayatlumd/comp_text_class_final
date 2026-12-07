@@ -5,6 +5,8 @@ format: html
 editor: visual
 ---
 
+
+
 <div style="text-align: center;">
 
 **Xinjiang Women in Chinese and Western News Coverage amid widespread abuses**
@@ -107,7 +109,6 @@ library(lexicon)
 
 **So what both media talk about?**
 
-**Media coverage in China**
 
 ```{r include=FALSE}
 #| message: false
@@ -118,6 +119,7 @@ China <- read_csv("articles_df_china.csv")
 ```
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -205,6 +207,7 @@ textdata <- textdata |>
 ```
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -234,9 +237,10 @@ ggplot(articles_per_year, aes(x = factor(year), y = n)) +
   theme_minimal()
 ```
 
-##The first reports about the internment camps started to appear around 2017. Chinese media coverage increased through 2021, then dropped the next year. 
+**The first reports about the internment camps started to appear around 2017. Chinese media coverage increased through 2021, then dropped the next year.**
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -264,6 +268,7 @@ sum(articles_years$n)
 ```
 
 ```{r tm12}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -282,6 +287,7 @@ topicNames <- apply(terms(topicModel2, 10), 2, paste, collapse = " ")  # reset t
 
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -342,6 +348,7 @@ vizDataFrame <- melt(topic_proportion_per_year, id.vars = "year")
 
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -384,6 +391,7 @@ vizDataFrame <- vizDataFrame %>%
 
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -409,6 +417,7 @@ head(community$story_id, 20)
 
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -435,6 +444,7 @@ head(affirmative_framing$story_id, 20)
 
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -459,6 +469,7 @@ head(narratives$story_id, 20)
 
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -480,7 +491,7 @@ head(rights_reports$story_id, 20)
 #Checks out 
 
 ```
-##Topic modeling was tested with 4 to 6 topics. Because the dataset was relatively small, a larger K produced more topics with little coherence or sense. For the Chinese media, therefore, four topics were selected:
+**Topic modeling was tested with 4 to 6 topics. Because the dataset was relatively small, a larger K produced more topics with little coherence or sense. For the Chinese media, therefore, four topics were selected:**
 
 ```{r}
 #| message: false
@@ -500,7 +511,7 @@ ggplot(vizDataFrame, aes(x=year, y=value, fill=category)) +
    #                           #"orange")) +
   labs(title = "Common Narratives in Xinjiang News Coverage from Chinese Newspapers",
        subtitle = "Four probable topics in Chinese press sample. n=102",
-       caption = "Aggregate mean topic proportions per year Graphic by Aigerim Toleukhanova, 12-04-2026")
+       caption = "Aggregate mean topic proportions per year Graphic by AToleukhanova, 12-04-2026")
 
 ```
 <div style="text-align: center;">
@@ -513,7 +524,7 @@ ggplot(vizDataFrame, aes(x=year, y=value, fill=category)) +
 4.	**Rights reports.** Articles responding to specific reports and testimony. Headlines describe them as “lies” or as fabricated, including claims about courtroom testimony and sexual violence against women.
  
 
-**Topics in the Western media**
+# Topics in the Western media
 
 ```{r include=FALSE}
 #| message: false
@@ -524,6 +535,7 @@ West <- read_csv("articles_df_west.csv")
 ```
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -580,6 +592,7 @@ textdata2 <- textdata2 |>
 ```
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -608,9 +621,10 @@ ggplot(articles_per_year2, aes(x = factor(year), y = n)) +
   ) +
   theme_minimal()
 ```
-##The Western Media coverage peaks in 2021 and 2022 with a significant drop to 33 articles in 2023 and 13 in 2024. 
+**The Western Media coverage peaks in 2021 and 2022 with a significant drop to 33 articles in 2023 and 13 in 2024.**
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -638,6 +652,7 @@ sum(articles_years2$n)
 ```
 
 ```{r tm12_w}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -656,6 +671,7 @@ topicNames_w <- apply(terms(topicModel_w, 10), 2, paste, collapse = " ")  # rese
 
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -716,6 +732,7 @@ vizDataFrame2 <- melt(topic_proportion_per_year2, id.vars = "year")
 
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -757,6 +774,7 @@ vizDataFrame2 <- vizDataFrame2 %>%
 
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -782,6 +800,7 @@ head(escape$story_id, 20)
 
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -808,6 +827,7 @@ head(response$story_id, 20)
 
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -832,6 +852,7 @@ head(criticism$story_id, 20)
 
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -873,24 +894,32 @@ ggplot(vizDataFrame2, aes(x=year, y=value, fill=category)) +
    #                           #"orange")) +
   labs(title = "Common Narratives in Xinjiang News Coverage from Western Newspapers",
        subtitle = "Four probable topics in Western press sample. n=354",
-       caption = "Aggregate mean topic proportions per year Graphic by Aigerim Toleukhanova, 12-04-2026")
+       caption = "Aggregate mean topic proportions per year Graphic by AToleukhanova, 12-04-2026")
 
 ```
 <div style="text-align: center;">
-##Western media (K = 4)
+
+**Western media (K = 4)**
+
 </div>
-1.	Escape. Accounts by former detainees of leaving the camps, including allegations of torture and secret jails, and detentions of Uyghur men abroad, such as in Thailand. Some articles in this topic are only loosely related and focus on criticism of China, its officials, companies such as Shein, or US policymakers.
-2.	Response. Governmental and international responses, including UN statements, US–China clashes at the UN, the diplomatic boycott of the Beijing Olympics, and calls by UK lawmakers for action. It also includes reporting on women’s rights, such as hair-weave seizures and birth suppression.
-3.	Criticism. Stories of former detainees in their new countries, and criticism of the 2022 Beijing Winter Olympics.
-4.	Global politics. Articles on international politicians discussing alleged Chinese spies, ambassadors and borders. The topic also includes some content unrelated to China’s politics.
+
+**1.	Escape.** Accounts by former detainees of leaving the camps, including allegations of torture and secret jails, and detentions of Uyghur men abroad, such as in Thailand. Some articles in this topic are only loosely related and focus on criticism of China, its officials, companies such as Shein, or US policymakers.
+**2.	Response.** Governmental and international responses, including UN statements, US–China clashes at the UN, the diplomatic boycott of the Beijing Olympics, and calls by UK lawmakers for action. It also includes reporting on women’s rights, such as hair-weave seizures and birth suppression.
+**3.	Criticism.** Stories of former detainees in their new countries, and criticism of the 2022 Beijing Winter Olympics.
+**4.	Global politics.** Articles on international politicians discussing alleged Chinese spies, ambassadors and borders. The topic also includes some content unrelated to China’s politics.
 
 <div style="background-color:#fffde7; padding:4px; border-radius:4px;">
-##Summary:
+
+# Summary:
+
 The results suggest different emphases in the two corpora. Chinese-media topics center on development, community, and responses to external criticism, while Western-media topics center on detainee testimonies, human rights reports, diplomatic responses, and international politics. These patterns are exploratory, and topic models require substantial manual validation (Maier et al., 2018).
+
 </div>
 
 <div style="text-align: center;">
-##Bigrams
+
+# Bigrams
+
 </div>
 
 
@@ -921,6 +950,7 @@ all_stop <- bind_rows(
 ```
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -934,6 +964,7 @@ head(Hlead_word_ct, 20)
 ```
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -976,9 +1007,10 @@ bigrams2 %>%
   theme(panel.grid.major.y = element_blank(),
         panel.grid.minor = element_blank())
 ```
-##Most common bigrams in Chinese media refer to the region’s name, information related to women’s rights (such as birth control, forced sterilization, family planning), as well as notable events or policy papers (white paper refers to official policy reports issued by the Chinese government, and it is also a movement that erupted in China amid COVID lockdowns during 2022 after a deadly apartment fire in Urumqi, the capital of Xinjiang), and major critics of Beijing policies, such as German scholar Adrian Zenz whose academic work focuses on forced labor of Uyghurs, among other topics. “Anti-China” bigram also captures criticism of China being portrayed as such. 
+Most common bigrams in Chinese media refer to the region’s name, information related to women’s rights (such as birth control, forced sterilization, family planning), as well as notable events or policy papers (white paper refers to official policy reports issued by the Chinese government, and it is also a movement that erupted in China amid COVID lockdowns during 2022 after a deadly apartment fire in Urumqi, the capital of Xinjiang), and major critics of Beijing policies, such as German scholar Adrian Zenz whose academic work focuses on forced labor of Uyghurs, among other topics. “Anti-China” bigram also captures criticism of China being portrayed as such.
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -1003,6 +1035,7 @@ all_stop_west <- bind_rows(
 ```
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -1016,6 +1049,7 @@ head(Hlead_word_ct_west, 20)
 ```
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -1056,7 +1090,8 @@ bigrams2_west %>%
   theme(panel.grid.major.y = element_blank(),
         panel.grid.minor = element_blank())
 ```
-##Bigrams in Western media suggest that content emphasized more human rights abuses, the position of Muslim minorities in this region, the camps, forced labor (or labour), and the Winter Olympics criticism. 
+Bigrams in Western media suggest that content emphasized more human rights abuses, the position of Muslim minorities in this region, the camps, forced labor (or labour), and the Winter Olympics criticism.
+
 ```{r}
 #| message: false
 #| warning: false
@@ -1079,11 +1114,15 @@ toks_west  <- tokens(corp_west,  remove_punct = TRUE)
 ```
 
 <div style="background-color:#fffde7; padding:4px; border-radius:4px;">
-Overall, the differences between the two are notable, and they coincide in bigrams about forced labor and human rights. Based on bigram analysis, the Western media focused on rights abuses, while the Chinese media emphasized responses to criticism, acknowledged critics, and highlighted rights protections. 
+
+**Overall, the differences between the two are notable, and they coincide in bigrams about forced labor and human rights. Based on bigram analysis, the Western media focused on rights abuses, while the Chinese media emphasized responses to criticism, acknowledged critics, and highlighted rights protections.**
+
 </div>
 
 <div style="text-align: center;">
-**KWIC results**
+
+# KWIC results
+
 </div>
 
 ```{r}
@@ -1098,6 +1137,7 @@ tokens_china <- tokens(corpus_china)
 ```
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -1112,6 +1152,7 @@ table(kwic_china$pattern)
 ```
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -1148,7 +1189,7 @@ kwic_china %>%
   theme_minimal(base_size = 13) +
   theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
 ```
-##Keyword in context search in Chinese media shows that some words were closely connected to the topics that those media covered: education opportunities, poverty alleviation, employment possibilities, as well as responses to criticism about Xinjiang women’s reproductive rights, such as mentions about abortions and sterilizations. Other topics include fashion and art in this region. The word “genocide” gets 50 mention hits. 
+Keyword in context search in Chinese media shows that some words were closely connected to the topics that those media covered: education opportunities, poverty alleviation, employment possibilities, as well as responses to criticism about Xinjiang women’s reproductive rights, such as mentions about abortions and sterilizations. Other topics include fashion and art in this region. The word “genocide” gets 50 mention hits.
 
 ```{r}
 #| message: false
@@ -1162,6 +1203,7 @@ tokens_west <- tokens(corpus_west)
 ```
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -1177,6 +1219,7 @@ table(kwic_west$pattern)
 ```
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -1213,19 +1256,26 @@ kwic_west %>%
   theme_minimal(base_size = 13) +
   theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
 ```
-##The Western media, in turn, the term “genocide” appears significantly more often – 585 hits in 354 articles. This suggests that Chinese media has 0.49 hits per article (based on 102 articles), and Western media has 1.65 hits per article. Other hits include articles that mention women’s reproductive rights such as accusations about forced sterilizations, abortions, and rapes. Other topics involve activism and testimonies amid atrocity charges.
+The Western media, in turn, the term “genocide” appears significantly more often – 585 hits in 354 articles. This suggests that Chinese media has 0.49 hits per article (based on 102 articles), and Western media has 1.65 hits per article. Other hits include articles that mention women’s reproductive rights such as accusations about forced sterilizations, abortions, and rapes. Other topics involve activism and testimonies amid atrocity charges.**
 
-**Overall, a KWIC search can provide some context on which words appear most often and in what contexts, building on previous topic-modeling and bigram results. **
+**Overall, a KWIC search can provide some context on which words appear most often and in what contexts, building on previous topic-modeling and bigram results. 
 
 
 <div style="text-align: center;">
-##Sentiment analysis 
+
+# Sentiment analysis 
+
 </div>
 
 
-Which media has more negative coverage?
+
+
+**Which media coverage has more negative tone?**
+
+
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -1244,7 +1294,7 @@ nrow(articles_china)
 head(articles_china)
 ```
 
-**Sentiment for all Chinese articles**
+Sentiment for all Chinese articles
 
 ```{r}
 #| message: false
@@ -1266,6 +1316,7 @@ articles_china |>
 ```
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -1276,9 +1327,10 @@ print(paste0("The most positive article was scored at ", max(articles_china$ave_
 # most negative article's text
 articles_china$text[which.min(articles_china$ave_sentiment)]
 ```
-##Based on the sentiment analysis, the most positive article scored 0.8144 points, while the most negative scored -0.1994 points. The lexicon and dictionary may not capture all tones in the news on this topic correctly, given the context, so claims of more positive or negative coverage should be treated with caution. 
+Based on the sentiment analysis, the most positive article scored 0.8144 points, while the most negative scored -0.1994 points. The lexicon and dictionary may not capture all tones in the news on this topic correctly, given the context, so claims of more positive or negative coverage should be treated with caution.
 
 ```{r}
+#| include: false
 #| message: false
 #| warning: false
 #| paged-print: false
@@ -1291,7 +1343,7 @@ lines_china |> arrange(score) |> select(filename, sentence, score) |> head(10)
 lines_china |> arrange(desc(score)) |> select(filename, sentence, score) |> head(10)
 ```
 
-##Overall, the average sentiment of Chinese media articles is more positive than that of its Western corpus. However, the Chinese corpus has more than three times fewer articles (102 vs 354) than the Western corpus; therefore, the results may be unstable. 
+Overall, the average sentiment of Chinese media articles is more positive than that of its Western corpus. However, the Chinese corpus has more than three times fewer articles (102 vs 354) than the Western corpus; therefore, the results may be unstable.
 
 ```{r}
 #| message: false
@@ -1333,7 +1385,7 @@ emotions <- tokens_all |>
 cols <- c("China" = "steelblue", "West" = "firebrick")
 ```
 
-##In the Average Sentiment Per Year, both Chinese and Western media peaked in 2022 and maintained high scores. 
+
 
 ```{r}
 #| message: false
@@ -1377,7 +1429,15 @@ articles_all |>
   theme_minimal(base_size = 13)
 ```
 
-**Emotion Analysis**
+
+In the Average Sentiment Per Year, both Chinese and Western media peaked in 2022 and maintained high scores.
+
+
+
+# Emotion Analysis
+
+
+
 
 ```{r}
 #| message: false
@@ -1396,12 +1456,17 @@ ggplot(emotions, aes(x = per_1000, y = reorder(emotion, per_1000), fill = source
   theme(panel.grid.major.y = element_blank(), legend.position = "top")
 ```
 
-##Emotion analysis per the NRC lexicon suggests that Chinese media have used emotions associated with trust and joy more than their Western counterparts. Disgust was also higher in Chinese media. Anticipation, fear, anger, sadness and surprise were more prevalent emotions highlighted in the Western media. 
+Emotion analysis per the NRC lexicon suggests that Chinese media have used emotions associated with trust and joy more than their Western counterparts. Disgust was also higher in Chinese media. Anticipation, fear, anger, sadness and surprise were more prevalent emotions highlighted in the Western media.
+
+
 
 <div style="background-color:#fffde7; padding:4px; border-radius:4px;">
-**Conclusion**
+
+# Conclusion
 
 This analysis compared how Chinese and Western media cover Xinjiang women through topic modeling, bigrams, keyword-in-context (KWIC) searches and sentiment analysis. Across the methods, the two corpora differ in emphasis. Chinese coverage centers on development, community and women’s opportunities, and it frequently responds to external criticism, including reports, testimony and named critics. Western coverage centers on testimonies of former detainees or diaspora activists, allegations of rights abuses, diplomatic responses and criticism of the 2022 Winter Olympics. The corpora overlap on certain topics but they are framed from different contexts (such as forced labor and human rights): Western articles present them as allegations of abuse, while Chinese articles present them as claims to be disputed. Lexicon-based sentiment scores were higher in Chinese media, and NRC emotion scores leaned toward trust and joy, whereas Western media leaned toward fear, anger, and sadness. The Chinese corpus is much smaller (102 articles vs 354), so these findings are exploratory and need manual validation (Maier et al., 2018).
+
+
 </div>
 
 
@@ -1412,24 +1477,33 @@ The dataset is limited in Chinese media corpus due to limited coverage of this s
 
 **AI Disclosure:**
 
-Claude AI's model Sonnet.5.5 Medium was used to modify some of the existing codes for better vizualization. 
+Claude AI's model Sonnet.5.5 Medium was used to modify some of the existing codes for better vizualization and assist in fixing errors and issues. 
 
-###Appendix: 
+**Appendix:**
 
-RQ1 codebook:	RQ2 codebook:
-RQ1_A: Explicit denial or rebuttal	RQ2_A: Employment or Labor
-RQ1_B: Counterevidence	RQ2_B: Education or Training
-RQ1_C: Protection of national interests	RQ2_C: Reproductive Health
+RQ1 codebook:	
 
-RQ1_D: Human Rights Violations	RQ2_D: Culture and Identity
-RQ1_E: Forced labor/Economic	RQ2_E: Securitization
-
-RQ1_F: Gendered violence	RQ2_F: Media representation
-RQ1_G: Cultural	RQ2_G: Other
+RQ1_A: Explicit denial or rebuttal
+RQ1_B: Counterevidence
+RQ1_C: Protection of national interests	
+RQ1_D: Human Rights Violations	
+RQ1_E: Forced labor/Economic	
+RQ1_F: Gendered violence	
+RQ1_G: Cultural	
 RQ1_H: Other
 
+RQ2 codebook:
 
-###Bibliography:
+RQ2_A: Employment or Labor
+RQ2_B: Education or Training
+RQ2_C: Reproductive Health
+RQ2_D: Culture and Identity
+RQ2_E: Securitization
+RQ2_F: Media representation
+RQ2_G: Other
+
+
+**Bibliography:**
 
 Alpermann, B., & Malzer, M. (2024). “In Other News”: China’s International Media Strategy on Xinjiang—CGTN and New China TV on YouTube. Modern China, 50(2), 135–178. https://doi.org/10.1177/00977004231169008
 
