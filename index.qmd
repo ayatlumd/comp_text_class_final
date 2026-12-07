@@ -15,9 +15,9 @@ This research explores coverage of women from China's western region of Xinjiang
 
 **Research questions:**
 
-RQ1: What common topics involve Xinjiang women in the Chinese and Western news coverage?
+- **RQ1:** What common topics involve Xinjiang women in the Chinese and Western news coverage?
 
-RQ2: What types of Western narratives and Chinese “counternarratives” exist in the media when it comes to Xinjiang women?
+- **RQ2:** What types of Western narratives and Chinese “counternarratives” exist in the media when it comes to Xinjiang women?
 
 **Data:**
 
@@ -25,17 +25,42 @@ The articles were downloaded from Jan.1, 2017 to Oct.28, 2026 from NexisUni usin
 
 **Type:** newspapers, newswires and press releases, magazines, webnews.
 
-**Chinese media outlets (139 articles --\> after cleaning 102):**
 
-Global Times (China) China Daily Xinhua General News Service China Daily (Hong Kong Edition) Hong Kong Free Press China Daily - Africa Weekly Shanghai Daily (Benchmark) China Daily European Edition China Daily US Edition South China Morning Post Beijing Review China Government News Macau Daily Times
+**Chinese media outlets (139 → 102):**
 
-**Western media outlets (463 articles --\> after cleaning 354):**
+- Global Times (China)
+- China Daily
+- Xinhua General News Service
+- China Daily (Hong Kong Edition)
+- Hong Kong Free Press
+- China Daily - Africa Weekly
+- Shanghai Daily (Benchmark)
+- China Daily European Edition
+- China Daily US Edition
+- South China Morning Post
+- Beijing Review
+- China Government News
+- Macau Daily Times
 
-Agence France Press - English The Guardian (London) The Independent (United Kingdom) The New York Times (Taxation Law Stories) Associated Press The Canadian Press Associated Press International Financial Times (London) CNN Wire
+**Western media outlets (463 → 354):**
+
+- Agence France Press - English
+- The Guardian (London)
+- The Independent (United Kingdom)
+- The New York Times (Taxation Law Stories)
+- Associated Press
+- The Canadian Press
+- Associated Press International
+- Financial Times (London)
+- CNN Wire
+
 
 **Computational analysis conducted in R for both media:**
 
-**Topic Modeling** **Sentiment Analysis** **Bigrams** **KWIC**
+- Topic Modeling
+- Sentiment Analysis
+- Bigrams
+- KWIC
 
 **Location:**
 
