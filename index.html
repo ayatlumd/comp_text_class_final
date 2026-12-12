@@ -56,6 +56,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Final Project Presentation</h1>
+<p class="subtitle lead">Computational Text Analysis JOUR689R Fall 2026</p>
 </div>
 
 
@@ -81,8 +82,10 @@ ul.task-list li input[type="checkbox"] {
 <section id="xinjiang-women-in-chinese-and-western-news-coverage-amid-widespread-abuses" class="level1" style="text-align: center;">
 <h1>Xinjiang Women in Chinese and Western News Coverage amid widespread abuses</h1>
 </section>
+<iframe title="The Xinjiang Uyghur Autonomous Region in China" aria-label="Locator map" id="datawrapper-chart-IpgRJ" src="https://datawrapper.dwcdn.net/IpgRJ/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="518" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
 <p><strong>Introduction</strong></p>
-<p>This research explores coverage of women from China’s western region of Xinjiang, which has been on the radar of international media since 2017. China is accused of mass human rights abuses there; some scholars call it an ongoing “cultural” genocide of Uyghurs, Kazakhs and other Turkic minorities (Harb &amp; Wackenhut, 2026; Roberts, 2020; Ryan, 2021; Smith Finley, 2021; Turdush &amp; Fiskesjö, 2021). Women are the focus of this research because they were active in raising awareness about the abuses happening there, from giving the first testimonies from the so-called “re-education” camps to advocating at the international level (Palmer, Mahmut &amp; Udun 2021; 2024), yet the coverage of this group was rather limited and specific. The goal of this project is to explore the context of this coverage.</p>
+<p>This research explores coverage of women from China’s western region of Xinjiang, which has been on the radar of international media since 2017. China is accused of mass human rights abuses there; some scholars call it an ongoing “cultural” genocide of Uyghurs, Kazakhs and other Turkic minorities (Harb &amp; Wackenhut, 2026; Roberts, 2020; Ryan, 2021; Smith Finley, 2021; Turdush &amp; Fiskesjö, 2021). Women are the focus of this research because they were active in raising awareness about the abuses happening there, from giving the first testimonies from the so-called “re-education” camps to advocating at the international level (Palmer, Mahmut &amp; Udun 2021; 2024), yet the coverage of this group was rather limited and specific.</p>
+<p>The additional goal of this project is to raise awareness of the impact of forced labor in this region that extends beyond China’s borders. For example, December 7, 2026, <a href="https://www.bloomberg.com/news/features/2026-12-07/banned-china-cotton-found-in-walgreens-dollar-general-store-brand-swabs">Bloomberg investigation</a> found that banned Chinese cotton from Xinjiang is still found in major US drugstores, such as CVS, Walgreens, and Dollar Tree and Dollar General.</p>
 <p><strong>Research questions:</strong></p>
 <ul>
 <li><p><strong>RQ1:</strong> What common topics involve Xinjiang women in the Chinese and Western news coverage?</p></li>
@@ -119,32 +122,32 @@ ul.task-list li input[type="checkbox"] {
 <li>Financial Times (London)</li>
 <li>CNN Wire</li>
 </ul>
-<p><strong>Computational analysis conducted in R for both media with the following tools:</strong></p>
+<p><strong>Computational text analysis conducted in R for both media with the following tools:</strong></p>
 <ul>
 <li>Topic Modeling</li>
 <li>Sentiment Analysis</li>
 <li>Bigrams</li>
 <li>KWIC</li>
 </ul>
-<p><strong>Location of the region:</strong></p>
-<iframe title="The Xinjiang Uyghur Autonomous Region in China" aria-label="Locator map" id="datawrapper-chart-IpgRJ" src="https://datawrapper.dwcdn.net/IpgRJ/1/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="518" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
-<section id="topic-modeling-chinese-media-newspapers" class="level1">
-<h1>Topic Modeling Chinese Media Newspapers</h1>
-<p>The first reports from activists and rights organizations about China’s re-education camps in Xinjiang started to appear around 2017. The media reports caught up with it later. Here, we can see that Chinese media coverage gradually increased through 2021, then dropped the next year.</p>
+<p><strong>First, the narratives in Chinese media will be explored, then the same is done in the Western media.</strong></p>
+<p>The first reports from activists and rights organizations about China’s re-education camps in Xinjiang started to appear around 2017. The media reports caught up with it later. A comparative graph of both Chinese and Western article trends from 2017 to 2026 can be seen below. From this graph it can be seen that Western media had a significantly higher number of articles published about this group and the region in general. Both Chinese and Western media had relatively little coverage in 2017 but the trend was growing steadily, reaching peak for both in 2021. Then it followed by a decline in coverage of this specific group. This graph does not show general coverage of Xinjiang region, as the corpus contains articles that mention Xinjiang women.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="index_files/figure-html/unnamed-chunk-11-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
+<section id="topic-modeling-of-chinese-media-newspapers" class="level1" style="text-align: center;">
+<h1>Topic Modeling of Chinese Media Newspapers</h1>
+</section>
 <div class="cell">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="index_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -159,24 +162,14 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Narratives.</strong> Articles responding to criticism of Beijing’s Xinjiang policy. Headlines describe accusations as unfounded or as disinformation/“lies”, and some address women’s reproductive choices and birthrates in Xinjiang.</li>
 <li><strong>Rights reports.</strong> Articles responding to specific reports and testimony. Headlines describe them as “lies” or as fabricated, including claims about courtroom testimony and sexual violence against women.</li>
 </ol>
+<section id="topic-modeling-of-western-media-newspapers" class="level1" style="text-align: center;">
+<h1>Topic Modeling of Western Media Newspapers</h1>
 </section>
-<section id="topics-in-the-western-media" class="level1">
-<h1>Topics in the Western media</h1>
 <div class="cell">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/unnamed-chunk-24-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p><strong>The Western Media coverage peaks in 2021 and 2022 with a significant drop to 33 articles in 2023 and 13 in 2024.</strong></p>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/unnamed-chunk-34-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="index_files/figure-html/unnamed-chunk-37-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
@@ -195,16 +188,15 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Summary:</strong></p>
 <p>The results suggest different emphases in the two corpora. Chinese-media topics center on development, community, and responses to external criticism, while Western-media topics center on detainee testimonies, human rights reports, diplomatic responses, and international politics. These patterns are exploratory, and topic models require substantial manual validation (Maier et al., 2018).</p>
 </div>
-</section>
 <section id="bigrams" class="level1" style="text-align: center;">
 <h1>Bigrams</h1>
 </section>
-<p><strong>Bigrams - Common Narratives In Chinese And Western Media About Xinjiang Women</strong></p>
+<p><strong>Bigram is a pair of words that appear next to each other in a text. Here, we explore the most popular bigrams in Chinese and Western media about Xinjiang women.</strong></p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/unnamed-chunk-39-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<p><img src="index_files/figure-html/unnamed-chunk-42-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 </div>
@@ -214,7 +206,7 @@ ul.task-list li input[type="checkbox"] {
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/unnamed-chunk-44-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<p><img src="index_files/figure-html/unnamed-chunk-47-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 </div>
@@ -230,59 +222,206 @@ ul.task-list li input[type="checkbox"] {
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/unnamed-chunk-49-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<p><img src="index_files/figure-html/unnamed-chunk-52-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><strong>Keyword in context search</strong> in Chinese media shows that some words were closely connected to the topics that those media covered: <em>education opportunities</em>, <em>poverty alleviation</em>, <em>employment possibilities</em>, as well as responses to <em>criticism about Xinjiang women’s reproductive rights</em>, such as mentions about abortions and sterilizations. Other topics include <em>fashion and art</em> in this region. The word <strong>“genocide”</strong> gets 50 mention hits.</p>
+<p><strong>Keyword in context search</strong> in Chinese media shows that some words were closely connected to the topics that those media covered: <em>education opportunities</em>, <em>poverty alleviation</em>, <em>employment possibilities</em>, as well as responses to <em>criticism about Xinjiang women’s reproductive rights</em>, such as mentions about abortions and sterilizations. Other topics include <em>fashion and art</em> in this region. The word <strong>“genocide”</strong> gets 50 mention occurrences.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/unnamed-chunk-53-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<p><img src="index_files/figure-html/unnamed-chunk-56-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>In the Western media, in turn, the term <em>“genocide”</em> appears significantly more often – <strong>585 hits</strong> in 354 articles. This suggests that Chinese media has <strong>0.49</strong> hits per article (based on 102 articles), and Western media has <strong>1.65</strong> hits per article. Other hits include articles that mention <em>women’s reproductive rights</em> such as <em>accusations about forced sterilizations, abortions, and rapes</em>. Other topics involve <em>activism and testimonies</em> amid atrocity charges.**</p>
-<p><strong>Overall, a KWIC search can provide some context on which words appear most often and in what contexts, building on previous topic-modeling and bigram results.</strong></p>
+<p>In the Western media, the term <em>“genocide”</em> appears significantly more often – <strong>585 occurrences</strong> in 354 articles. This suggests that Chinese media has <strong>0.49</strong> occurrences per article (based on 102 articles), and Western media has <strong>1.65</strong> occurrences per article. Other occurrences include articles that mention <em>women’s reproductive rights</em> such as <em>accusations about forced sterilizations, abortions, and rapes</em>. Other topics involve <em>activism and testimonies</em> amid atrocity charges.</p>
+<p><strong>Below are top 10 keywords in context in the Western media to see how Xinjiang women were mentioned in relation to the words vizualized above.</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="lightable-classic caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Topic</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Hits</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Before</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Keyword</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">After</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; font-weight: bold;">genocide</td>
+<td style="text-align: center;">585</td>
+<td style="text-align: right;">independent assessment of abuses against Uyghurs , including</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: firebrick !important;">genocide</span></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-weight: bold;">reproduct.*</td>
+<td style="text-align: center;">282</td>
+<td style="text-align: right;">; RELIGION ( 73 % ) ; HUMAN</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: firebrick !important;">REPRODUCTIVE</span></td>
+<td style="text-align: left;">STERILIZATION ( 71 % ) ; SOCIAL MEDIA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; font-weight: bold;">sterilization</td>
+<td style="text-align: center;">275</td>
+<td style="text-align: right;">Industry : HUMAN REPRODUCTIVE</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: firebrick !important;">STERILIZATION</span></td>
+<td style="text-align: left;">( 71 % ) ; VOCATIONAL &amp; TECHNICAL</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-weight: bold;">abortion</td>
+<td style="text-align: center;">168</td>
+<td style="text-align: right;">whole was quite positive . The phrase regarding</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: firebrick !important;">abortions</span></td>
+<td style="text-align: left;">was contained in a section that also called</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; font-weight: bold;">re-education</td>
+<td style="text-align: center;">105</td>
+<td style="text-align: right;">government all but acknowledged reports about the "</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: firebrick !important;">re-education</span></td>
+<td style="text-align: left;">" system were correct , calling on local</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-weight: bold;">activism</td>
+<td style="text-align: center;">98</td>
+<td style="text-align: right;">: POLITICAL ASYLUM ( 91 % ) ;</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: firebrick !important;">ACTIVISM</span></td>
+<td style="text-align: left;">( 90 % ) ; DEPORTATION ( 90</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; font-weight: bold;">testimony</td>
+<td style="text-align: center;">38</td>
+<td style="text-align: right;">At one point in his</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: firebrick !important;">testimony</span></td>
+<td style="text-align: left;">he put on chains to show the panel</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-weight: bold;">Uyghur women</td>
+<td style="text-align: center;">34</td>
+<td style="text-align: right;">. At the epicentre of this genocide is</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: firebrick !important;">Uyghur women</span></td>
+<td style="text-align: left;">, who are tormented by birth control measures</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; font-weight: bold;">gang rape</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: right;">tortured the women by electric shocks and by</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: firebrick !important;">gang rape</span></td>
+<td style="text-align: left;">, sometimes combining both .</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-weight: bold;">Xinjiang women</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: right;">Mogdin is among thousands of</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: firebrick !important;">Xinjiang women</span></td>
+<td style="text-align: left;">being targeted in China's campaign to assimilate ethnic</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p><strong>These are top 10 keywords of Chinese media that involve Xinjiang women.</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<table class="lightable-classic caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;" data-quarto-table-cell-role="th">Topic</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Hits</th>
+<th style="text-align: right;" data-quarto-table-cell-role="th">Before</th>
+<th style="text-align: center;" data-quarto-table-cell-role="th">Keyword</th>
+<th style="text-align: left;" data-quarto-table-cell-role="th">After</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left; font-weight: bold;">education</td>
+<td style="text-align: center;">256</td>
+<td style="text-align: right;">SCIENCE ( 90 % ) ; SOCIAL SCIENCE</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: steelblue !important;">EDUCATION</span></td>
+<td style="text-align: left;">( 90 % ) ; FARM LABOR (</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-weight: bold;">poverty</td>
+<td style="text-align: center;">133</td>
+<td style="text-align: right;">Yarkant was removed from the national list of</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: steelblue !important;">poverty-stricken</span></td>
+<td style="text-align: left;">counties due to employment opportunities created by companies</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; font-weight: bold;">employment</td>
+<td style="text-align: center;">115</td>
+<td style="text-align: right;">Women such as Maryam constitute a growing</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: steelblue !important;">employment</span></td>
+<td style="text-align: left;">force , taking up 47.4 percent of the</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-weight: bold;">sterilization</td>
+<td style="text-align: center;">61</td>
+<td style="text-align: right;">Instead of " forcing "</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: steelblue !important;">sterilization</span></td>
+<td style="text-align: left;">as Zenz claimed , Xinjiang is making constant</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; font-weight: bold;">opportunit.*</td>
+<td style="text-align: center;">59</td>
+<td style="text-align: right;">is impossible for them to look for job</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: steelblue !important;">opportunities</span></td>
+<td style="text-align: left;">outside [ the region ] , " Liu</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-weight: bold;">genocide</td>
+<td style="text-align: center;">50</td>
+<td style="text-align: right;">・ At the webinar "</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: steelblue !important;">Genocide</span></td>
+<td style="text-align: left;">in Xinjiang ? － A Discovery Zoom Panel</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; font-weight: bold;">modern.*</td>
+<td style="text-align: center;">41</td>
+<td style="text-align: right;">to fight for their rights as members of</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: steelblue !important;">modern</span></td>
+<td style="text-align: left;">society haven't been seen . I wish people</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-weight: bold;">fashion</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: right;">: FASHION SHOWS ( 91 % ) ;</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: steelblue !important;">FASHION</span></td>
+<td style="text-align: left;">&amp; APPAREL ( 90 % ) ; FASHION</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; font-weight: bold;">Xinjiang women</td>
+<td style="text-align: center;">23</td>
+<td style="text-align: right;">continuous and orderly optimization of childbirth policies ,</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: steelblue !important;">Xinjiang women's</span></td>
+<td style="text-align: left;">concept of marriage and childbirth has undergone positive</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; font-weight: bold;">abortion</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: right;">camps , forced labor , forced sterilizations and</td>
+<td style="text-align: center;"><span style="font-weight: bold;    color: steelblue !important;">abortions</span></td>
+<td style="text-align: left;">, and other forms of torture to eliminate</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div style="background-color:#fffde7; padding:4px; border-radius:4px;">
+<p>Overall, a KWIC search can provide some context on which words appear most often and in what contexts, building on previous topic-modeling and bigram results. We can see that Xinjiang women are mentioned in Chinese media in the context of modernization, employment, education opportunities, while in the Western media they are frequently associated with human rights violations, particularly in reproductive rights.</p>
+</div>
 <section id="sentiment-analysis" class="level1" style="text-align: center;">
 <h1>Sentiment analysis</h1>
 </section>
-<p><strong>Which media coverage has more negative tone?</strong></p>
-<p><em>Sentiment for all Chinese articles</em></p>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 1 × 4
-     min   max median    sd
-   &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt;
-1 -0.199 0.814  0.146 0.158</code></pre>
-</div>
-</div>
-<p>Based on the sentiment analysis, the most <em>positive</em> article scored <strong>0.8144 points</strong>, while the most <em>negative</em> scored <strong>-0.1994 points</strong>. The lexicon and dictionary may not capture all tones in the news on this topic correctly, given the context, so claims of more positive or negative coverage <em>should be treated with caution</em>.</p>
-<p>Overall, the average sentiment of Chinese media articles is more positive than that of its Western corpus. However, the Chinese corpus has more than three times fewer articles (102 vs 354) than the Western corpus; therefore, the results may be unstable.</p>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/unnamed-chunk-59-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="index_files/figure-html/unnamed-chunk-60-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>In the Average Sentiment Per Year, both Chinese and Western media peaked in 2022 and maintained high scores.</p>
-<section id="emotion-analysis" class="level1">
-<h1>Emotion Analysis</h1>
+<section id="which-media-coverage-has-more-negative-tone" class="level1">
+<h1><em>Which media coverage has more negative tone?</em></h1>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -292,11 +431,54 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 </div>
-<p><strong>Emotion analysis</strong> per the NRC lexicon suggests that Chinese media have used emotions associated with <em>trust and joy</em> more than their Western counterparts. <em>Disgust</em> was also higher in Chinese media. <em>Anticipation, fear, anger, sadness and surprise</em> were more prevalent emotions highlighted in the Western media coverage.</p>
+<div style="background-color:#fffde7; padding:4px; border-radius:4px;">
+<p>The average sentiment score of Chinese media articles is more positive than that of its Western corpus. However, the Chinese corpus has more than three times fewer articles (102 vs 354) than the Western corpus; therefore, the results may be unstable.</p>
+</div>
+<p><strong>Below is a different variation of vizualizing the same average sentiment scores.</strong></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-62-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div style="background-color:#fffde7; padding:4px; border-radius:4px;">
+<p>In the <em>Average Sentiment Per Year</em>, both Chinese and Western media peaked in 2022 and maintained high scores. From the graph shown above it can be clearly seen that Western media coverage stays <em>below zero</em> in the negative sentiment section (except for slightly higher score in 2024), and the Chinese media coverage is always <em>above zero</em> in positive sentiment score area. This also highlights once again that Chinese media coverage is more positive than the Western one when it comes to Xinjiang women and the region in broader sense.</p>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-64-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
+<section id="emotion-analysis" class="level1" style="text-align: center;">
+<h1>Emotion Analysis</h1>
+</section>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-65-1.png" class="img-fluid figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Emotion analysis</strong> suggests that Chinese media have used emotions associated with <em>trust and joy</em> more than their Western counterparts. <em>Disgust</em> was also higher in Chinese media. <em>Anticipation, fear, anger, sadness and surprise</em> were more prevalent emotions highlighted in the Western media coverage.</p>
 <section id="conclusion" class="level1" style="background-color:#fffde7; padding:4px; border-radius:4px;">
 <h1>Conclusion</h1>
-<p>This analysis compared how Chinese and Western media cover Xinjiang women through topic modeling, bigrams, keyword-in-context (KWIC) searches and sentiment analysis. Across the methods, the two corpora differ in emphasis. Chinese coverage centers on development, community and women’s opportunities, and it frequently responds to external criticism, including reports, testimony and named critics. Western coverage centers on testimonies of former detainees or diaspora activists, allegations of rights abuses, diplomatic responses and criticism of the 2022 Winter Olympics. The corpora overlap on certain topics but they are framed from different contexts (such as forced labor and human rights): Western articles present them as allegations of abuse, while Chinese articles present them as claims to be disputed. Lexicon-based sentiment scores were higher in Chinese media, and NRC emotion scores leaned toward trust and joy, whereas Western media leaned toward fear, anger, and sadness. The Chinese corpus is much smaller (102 articles vs 354), so these findings are exploratory and need manual validation (Maier et al., 2018).</p>
+<p>This study compared Chinese and Western media coverage of Xinjiang women, which shows parallel narratives. If in Chinese media, these women are placed in the context of development, progress and increasing opportunities, in the Western media they are portrayed as activists and victims of reproductive and sexual abuses. The Western media corpus is more than three times bigger than that of Chinese (354 vs 102), which is also telling how much attention is given to this specific community in the context of widespread abuses.</p>
+<p>The keyword-in-context (KWIC) searches shows a significant gap in the number of occurrences of the word “genocide”: 50 in Chinese vs 585 in Western media.</p>
+<p>Topic modeling explored potential themes in both media. It is clear that Chinese media uses their platforms on denying or rebutting international human rights reports, testimony and particular critics of China’s forced labor policy, as well as reinforcing the notion that China respects minorities’ rights and is bringing positive developments into this region. Meanwhile, the Western media emphasized human rights abuses, testimonies of those who escaped the camps or victims of abuses, as well as coverage of international politics, boycotts of China-related policies and sports organization structures (such as Beijing Olympics).</p>
+<p>The bigram analysis also showed meaningful emphasis of Western media on human rights abuses (“human rights” and “rights abuses” are top-2 bigrams).</p>
+<p>As for sentiment analysis, it showed the overwhelmingly positive coverage tone of Chinese media (median score 0.132) vs negative and critical tone of the Western press (median score -0,052).</p>
+<p>In sum, this study shows not only how two news environments disagree with each other, but also how they tell noticeably different stories about the same women in this specific period.</p>
+<p>These findings are exploratory and the topic modeling part needed a substantial manual validation (Maier et al., 2018).</p>
 </section>
 <p><strong>Limitations:</strong></p>
 <p>The dataset is limited in Chinese media corpus due to limited coverage of this specific group, which was not the case for the Western media. Future research with bigger dataset is needed to produce more reliable results.</p>
