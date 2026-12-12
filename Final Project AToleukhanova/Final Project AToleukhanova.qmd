@@ -1558,8 +1558,7 @@ ggplot(emotions, aes(x = per_1000, y = reorder(emotion, per_1000), fill = source
 ::: {style="background-color:#fffde7; padding:4px; border-radius:4px;"}
 # Conclusion
 
-This study compared Chinese and Western media coverage of Xinjiang women and found parallel narratives. If in Chinese media, these women are placed in the context of development, progress and increasing opportunities, in the Western media they are portrayed as activists and victims of reproductive and sexual abuses. The Western media corpus is more than three times larger than the Chinese media corpus (354 vs 102), which also suggests how much attention is given to this specific community in the context of widespread abuses.
-The keyword-in-context (KWIC) searches show a significant gap in the number of occurrences of the word “genocide”: 50 in Chinese media vs 585 in Western media.
+This study compared Chinese and Western media coverage of Xinjiang women and found parallel narratives. If in Chinese media, these women are placed in the context of development, progress and increasing opportunities, in the Western media they are portrayed as activists and victims of reproductive and sexual abuses. The Western media corpus is more than three times larger than the Chinese media corpus (354 vs 102), which also suggests how much attention is given to this specific community in the context of widespread abuses. The keyword-in-context (KWIC) searches show a significant gap in the number of occurrences of the word “genocide”: 50 in Chinese media vs 585 in Western media.
 
 Topic modeling explored potential themes in both media. It is clear that Chinese media uses their platforms to deny or rebut international human rights reports, testimony and particular critics of China’s forced labor policy, as well as to reinforce the notion that China respects minorities’ rights and is bringing positive developments into this region. Meanwhile, the Western media emphasized human rights abuses, testimonies of those who escaped the camps or victims of abuses, as well as coverage of international politics, boycotts of China-related policies and sports organization structures (such as the Beijing Olympics).
 
@@ -1570,7 +1569,6 @@ As for sentiment analysis, it showed the overwhelmingly positive coverage tone o
 In sum, this study shows not only how the two news environments disagree, but also how they tell noticeably different stories about the same women in this period.
 
 These findings are exploratory, and the topic modeling part needed a substantial manual validation (Maier et al., 2018).
-
 :::
 
 **Limitations:**
