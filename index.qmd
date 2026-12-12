@@ -10,11 +10,18 @@ execute:
   message: false
 ---
 
+```{r}
+#| include: false
+#| message: false
+#| warning: false
+#| paged-print: false
+#Link to GitHub webpage: https://ayatlumd.github.io/comp_text_class_final/ 
+
+```
+
 ::: {style="text-align: center;"}
 # Xinjiang Women in Chinese and Western News Coverage amid widespread abuses
 :::
-
-
 
 ```{=html}
 <iframe title="The Xinjiang Uyghur Autonomous Region in China" aria-label="Locator map" id="datawrapper-chart-IpgRJ" src="https://datawrapper.dwcdn.net/IpgRJ/2/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="518" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
@@ -30,7 +37,7 @@ execute:
 
 **Introduction**
 
-This research explores coverage of women from China's western region of Xinjiang, which has been on the radar of international media since 2017. China is accused of mass human rights abuses there; some scholars call it an ongoing “cultural” genocide of Uyghurs, Kazakhs and other Turkic minorities (Harb & Wackenhut, 2026; Roberts, 2020; Ryan, 2021; Smith Finley, 2021; Turdush & Fiskesjö, 2021). Women are the focus of this research because they were active in raising awareness about the abuses happening there, from giving the first testimonies from the so-called "re-education" camps to advocating at the international level (Palmer, Mahmut & Udun 2021; 2024), yet the coverage of this group was rather limited and specific. 
+This research explores coverage of women from China's western region of Xinjiang, which has been on the radar of international media since 2017. China is accused of mass human rights abuses there; some scholars call it an ongoing “cultural” genocide of Uyghurs, Kazakhs and other Turkic minorities (Harb & Wackenhut, 2026; Roberts, 2020; Ryan, 2021; Smith Finley, 2021; Turdush & Fiskesjö, 2021). Women are the focus of this research because they were active in raising awareness about the abuses happening there, from giving the first testimonies from the so-called "re-education" camps to advocating at the international level (Palmer, Mahmut & Udun 2021; 2024), yet the coverage of this group was rather limited and specific.
 
 The additional goal of this project is to raise awareness of the impact of forced labor in this region that extends beyond China's borders. For example, December 7, 2026, [Bloomberg investigation](https://www.bloomberg.com/news/features/2026-12-07/banned-china-cotton-found-in-walgreens-dollar-general-store-brand-swabs) found that banned Chinese cotton from Xinjiang is still found in major US drugstores, such as CVS, Walgreens, and Dollar Tree and Dollar General.
 
@@ -243,10 +250,10 @@ caption = "Graphic by Aigerim Toleukhanova") +
   theme_minimal(base_size = 13) +
   theme(strip.text = element_text(face = "bold"))
 ```
+
 ::: {style="text-align: center;"}
 # Topic Modeling of Chinese Media Newspapers
 :::
-
 
 ```{r}
 #| include: false
@@ -599,7 +606,6 @@ ggplot(vizDataFrame, aes(x=year, y=value, fill=category)) +
 ::: {style="text-align: center;"}
 # Topic Modeling of Western Media Newspapers
 :::
-
 
 ```{r}
 #| message: false
@@ -1038,9 +1044,6 @@ bigrams2 %>%
 
 Most common bigrams in **Chinese media** refer to the *region’s name*, *information related to women’s rights (such as birth control, forced sterilization, family planning)*, as well as *notable events or policy papers* (white paper refers to official policy reports issued by the Chinese government, and it is also a movement that erupted in China amid COVID lockdowns during 2022 after a deadly apartment fire in Urumqi, the capital of Xinjiang), and naming *major critics* of Beijing policies, such as German scholar Adrian Zenz whose academic work focuses on forced labor of Uyghurs, among other topics. “Anti-China” bigram also captures criticism of China being portrayed as such.
 
-
-
-
 ```{r}
 #| include: false
 #| message: false
@@ -1102,7 +1105,6 @@ bigrams2_west <- bigrams_west %>%
 head(bigrams2_west, 100)
 ```
 
-
 ```{r}
 #| message: false
 #| warning: false
@@ -1125,12 +1127,7 @@ bigrams2_west %>%
         panel.grid.minor = element_blank())
 ```
 
-
 Bigrams in **Western media** suggest that content emphasized more *human rights abuses*, the position of *Muslim minorities* in this region, *the camps*, *forced labor* (or labour), and the *Winter Olympics* criticism.
-
-
-
-
 
 ```{r}
 #| message: false
@@ -1293,6 +1290,7 @@ kwic_west %>%
   theme_minimal(base_size = 13) +
   theme(panel.grid.major.y = element_blank(), panel.grid.minor = element_blank())
 ```
+
 In the Western media, the term *“genocide”* appears significantly more often – **585 occurrences** in 354 articles. This suggests that Chinese media has **0.49** occurrences per article (based on 102 articles), and Western media has **1.65** occurrences per article. Other occurrences include articles that mention *women’s reproductive rights* such as *accusations about forced sterilizations, abortions, and rapes*. Other topics involve *activism and testimonies* amid atrocity charges.
 
 ```{r}
@@ -1331,7 +1329,6 @@ top10_kwic <- function(kwic_df, color = "firebrick", words_each_side = 8) {
 
 **Below are top 10 keywords in context in the Western media to see how Xinjiang women were mentioned in relation to the words vizualized above.**
 
-
 ```{r}
 #| message: false
 #| warning: false
@@ -1342,7 +1339,6 @@ top10_kwic(kwic_west, color = "firebrick")
 
 **These are top 10 keywords of Chinese media that involve Xinjiang women.**
 
-
 ```{r}
 #| message: false
 #| warning: false
@@ -1350,12 +1346,9 @@ top10_kwic(kwic_west, color = "firebrick")
 top10_kwic(kwic_china, color = "steelblue")
 ```
 
-
-
 ::: {style="background-color:#fffde7; padding:4px; border-radius:4px;"}
 Overall, a KWIC search can provide some context on which words appear most often and in what contexts, building on previous topic-modeling and bigram results. We can see that Xinjiang women are mentioned in Chinese media in the context of modernization, employment, education opportunities, while in the Western media they are frequently associated with human rights violations, particularly in reproductive rights.
 :::
-
 
 ::: {style="text-align: center;"}
 # Sentiment analysis
@@ -1402,7 +1395,6 @@ emotions <- tokens_all |>
 cols <- c("China" = "steelblue", "West" = "firebrick")
 ```
 
-
 ```{r}
 #| message: false
 #| warning: false
@@ -1446,7 +1438,6 @@ ggplot(cmp, aes(x = group, y = ave_sentiment, fill = group)) +
 The average sentiment score of Chinese media articles is more positive than that of its Western corpus. However, the Chinese corpus has more than three times fewer articles (102 vs 354) than the Western corpus; therefore, the results may be unstable.
 :::
 
-
 **Below is a different variation of vizualizing the same average sentiment scores.**
 
 ```{r}
@@ -1474,10 +1465,8 @@ cmp |>
 ```
 
 ::: {style="background-color:#fffde7; padding:4px; border-radius:4px;"}
-In the *Average Sentiment Per Year*, both Chinese and Western media peaked in 2022 and maintained high scores. From the graph shown above it can be clearly seen that Western media coverage stays *below zero* in the negative sentiment section (except for slightly higher score in 2024), and the Chinese media coverage is always *above zero* in positive sentiment score area. This also highlights once again that Chinese media coverage is more positive than the Western one when it comes to Xinjiang women and the region in broader sense. 
+In the *Average Sentiment Per Year*, both Chinese and Western media peaked in 2022 and maintained high scores. From the graph shown above it can be clearly seen that Western media coverage stays *below zero* in the negative sentiment section (except for slightly higher score in 2024), and the Chinese media coverage is always *above zero* in positive sentiment score area. This also highlights once again that Chinese media coverage is more positive than the Western one when it comes to Xinjiang women and the region in broader sense.
 :::
-
-
 
 ```{r}
 #| message: false
@@ -1520,7 +1509,6 @@ emotions <- tokens_all |>
 cols <- c("China" = "steelblue", "West" = "firebrick")
 ```
 
-
 ```{r}
 #| message: false
 #| warning: false
@@ -1544,11 +1532,9 @@ articles_all |>
   theme_minimal(base_size = 13)
 ```
 
-
 ::: {style="text-align: center;"}
 # Emotion Analysis
 :::
-
 
 ```{r}
 #| message: false
@@ -1570,27 +1556,21 @@ ggplot(emotions, aes(x = per_1000, y = reorder(emotion, per_1000), fill = source
 **Emotion analysis** suggests that Chinese media have used emotions associated with *trust and joy* more than their Western counterparts. *Disgust* was also higher in Chinese media. *Anticipation, fear, anger, sadness and surprise* were more prevalent emotions highlighted in the Western media coverage.
 
 ::: {style="background-color:#fffde7; padding:4px; border-radius:4px;"}
-
 # Conclusion
 
-This study compared Chinese and Western media coverage of Xinjiang women, which shows parallel narratives. If in Chinese media, these women are placed in the context of development, progress and increasing opportunities, in the Western media they are portrayed as activists and victims of reproductive and sexual abuses. 
-The Western media corpus is more than three times bigger than that of Chinese (354 vs 102), which is also telling how much attention is given to this specific community in the context of widespread abuses. 
+This study compared Chinese and Western media coverage of Xinjiang women and found parallel narratives. If in Chinese media, these women are placed in the context of development, progress and increasing opportunities, in the Western media they are portrayed as activists and victims of reproductive and sexual abuses. The Western media corpus is more than three times larger than the Chinese media corpus (354 vs 102), which also suggests how much attention is given to this specific community in the context of widespread abuses.
+The keyword-in-context (KWIC) searches show a significant gap in the number of occurrences of the word “genocide”: 50 in Chinese media vs 585 in Western media.
 
-The keyword-in-context (KWIC) searches shows a significant gap in the number of occurrences of the word "genocide": 50 in Chinese vs 585 in Western media. 
+Topic modeling explored potential themes in both media. It is clear that Chinese media uses their platforms to deny or rebut international human rights reports, testimony and particular critics of China’s forced labor policy, as well as to reinforce the notion that China respects minorities’ rights and is bringing positive developments into this region. Meanwhile, the Western media emphasized human rights abuses, testimonies of those who escaped the camps or victims of abuses, as well as coverage of international politics, boycotts of China-related policies and sports organization structures (such as the Beijing Olympics).
 
-Topic modeling explored potential themes in both media. It is clear that Chinese media uses their platforms on denying or rebutting international human rights reports, testimony and particular critics of China's forced labor policy, as well as reinforcing the notion that China respects minorities' rights and is bringing positive developments into this region. Meanwhile, the Western media emphasized human rights abuses, testimonies of those who escaped the camps or victims of abuses, as well as coverage of international politics, boycotts of China-related policies and sports organization structures (such as Beijing Olympics). 
+The bigram analysis also showed meaningful emphasis of Western media on human rights abuses (“human rights” and “rights abuses” are top-2 bigrams).
 
-The bigram analysis also showed meaningful emphasis of Western media on human rights abuses ("human rights" and "rights abuses" are top-2 bigrams). 
+As for sentiment analysis, it showed the overwhelmingly positive coverage tone of Chinese media (median score 0.132) vs negative and critical tone of the Western press (median score -0,052).
 
-As for sentiment analysis, it showed the overwhelmingly positive coverage tone of Chinese media (median score 0.132) vs negative and critical tone of the Western press (median score -0,052). 
+In sum, this study shows not only how the two news environments disagree, but also how they tell noticeably different stories about the same women in this period.
 
-In sum, this study shows not only how two news environments disagree with each other, but also how they tell noticeably different stories about the same women in this specific period.
-
-These findings are exploratory and the topic modeling part needed a substantial manual validation (Maier et al., 2018).
-
-
+These findings are exploratory, and the topic modeling part needed a substantial manual validation (Maier et al., 2018).
 :::
-
 
 **Limitations:**
 
